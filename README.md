@@ -1,64 +1,51 @@
 # 💰 FinTrack – Smart Financial Management System
 
-<p align="center">
-  <strong>A Simple and Smart Way to Manage Your Personal Finances</strong>
-</p>
+**FinTrack** is a web-based personal finance management application developed using Java and Spring Boot. It helps users manage their daily income and expenses, track monthly budgets, analyze spending patterns, and maintain financial records in one place.
 
-<p align="center">
-  Built using Java, Spring Boot, Thymeleaf and PostgreSQL
-</p>
+The application provides an interactive dashboard with real-time financial summaries, transaction management, budget monitoring, analytics, and CSV export functionality.
 
 ---
 
-## 📌 Project Overview
-
-**FinTrack** is a web-based personal financial management application developed using Java Spring Boot. It helps users track their income, expenses, monthly budgets and financial activities through a centralized dashboard.
-
-The application provides transaction management, budget monitoring, financial analytics and CSV export functionality to make personal finance management easier and more organized.
-
-## 🎯 Objectives
-
-- Manage daily income and expenses efficiently.
-- Track total income, expenses and available balance.
-- Set monthly budgets and monitor spending.
-- Analyze expenses based on categories.
-- Maintain organized financial transaction records.
-- Export transaction data for further analysis.
-
-## ✨ Key Features
+## 🚀 Key Features
 
 ### 1. Dashboard
-- View total income, total expenses and current balance.
-- Get an overview of monthly budget and expenses.
-- View recent financial transactions.
+- View total income, total expenses, and available balance.
+- Get a quick overview of financial activities.
+- View recent transactions.
+- Monitor monthly budget progress.
 
 ### 2. Transaction Management
 - Add new income and expense transactions.
-- Edit existing transaction details.
+- Edit existing transactions.
 - Delete unwanted transactions.
-- Validate transaction inputs.
+- Store transaction details such as title, amount, category, date, and description.
+- Automatically update financial summaries after changes.
 
 ### 3. Monthly Budget Management
 - Set a monthly spending limit.
-- Track monthly expenses.
-- Calculate remaining budget.
-- View budget utilization through a progress indicator.
+- Track monthly expenses against the budget.
+- View remaining budget.
+- Monitor budget utilization through a progress bar.
+- Get a visual indication when spending exceeds the budget.
 
-### 4. Financial Analytics
+### 4. Analytics
 - View total income and expenses.
-- Analyze category-wise expenses.
-- Monitor monthly spending patterns.
-- Compare financial summaries.
+- Analyze expenses category-wise.
+- Monitor monthly spending trends.
+- Understand financial patterns through analytics.
 
 ### 5. CSV Export
-- Export transaction records into CSV format.
-- Open exported records in Microsoft Excel or other spreadsheet applications.
+- Export transaction records into a CSV file.
+- Download financial records for offline access.
+- Open exported data in Microsoft Excel or other spreadsheet applications.
 
-### 6. Responsive User Interface
-- Modern dark-themed dashboard.
+### 6. Modern User Interface
+- Dark-themed dashboard.
 - Responsive layout for different screen sizes.
-- Smooth button transitions and animations.
+- Smooth hover effects and button animations.
 - User-friendly navigation.
+
+---
 
 ## 🛠️ Technologies Used
 
@@ -66,51 +53,56 @@ The application provides transaction management, budget monitoring, financial an
 |---|---|
 | Java 25 | Backend programming |
 | Spring Boot | Application framework |
-| Spring MVC | Web request handling |
+| Spring MVC | Request handling and routing |
 | Spring Data JPA | Database operations |
 | Hibernate | ORM |
-| PostgreSQL | Relational database |
 | Thymeleaf | Dynamic HTML rendering |
 | HTML5 | Web page structure |
 | CSS3 | Styling and responsive design |
+| JavaScript | Interactive UI elements |
+| PostgreSQL | Relational database |
 | Maven | Dependency and build management |
-| IntelliJ IDEA | Development environment |
-| Git & GitHub | Version control |
+| Docker | Application containerization |
+| Git & GitHub | Version control and source code management |
+| Render | Application deployment |
+| Neon | Cloud PostgreSQL database |
+
+---
 
 ## 🏗️ Project Architecture
 
-The application follows a layered architecture.
-
 ```text
-             User
-               |
-               v
-        Thymeleaf UI
-               |
-               v
-        Spring MVC
-          Controller
-               |
-               v
-          Service Layer
-               |
-               v
-        Repository Layer
-               |
-               v
-          Hibernate / JPA
-               |
-               v
-           PostgreSQL
+                  USER
+                   |
+                   v
+            Web Browser
+                   |
+                   v
+          Thymeleaf Frontend
+          (HTML + CSS + JS)
+                   |
+                   v
+           Spring Boot App
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+    Controllers          Services
+          |                 |
+          +--------+--------+
+                   |
+                   v
+             Repositories
+              (Spring Data JPA)
+                   |
+                   v
+              Hibernate
+                   |
+                   v
+             PostgreSQL
 ```
 
-### Architecture Explanation
-
-1. **Presentation Layer:** Displays the dashboard, transaction forms, budget and analytics pages using Thymeleaf.
-2. **Controller Layer:** Handles HTTP requests and connects the user interface with application logic.
-3. **Service Layer:** Processes transactions, calculates balances and manages budgets.
-4. **Repository Layer:** Performs database operations using Spring Data JPA.
-5. **Database Layer:** Stores transaction and budget information in PostgreSQL.
+---
 
 ## 📂 Project Structure
 
@@ -118,39 +110,49 @@ The application follows a layered architecture.
 FinTrack/
 │
 ├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/fintrack/
-│       │       ├── controller/
-│       │       │   ├── TransactionController.java
-│       │       │   ├── AnalyticsController.java
-│       │       │   └── BudgetController.java
-│       │       │
-│       │       ├── entity/
-│       │       │   ├── Transaction.java
-│       │       │   ├── Category.java
-│       │       │   └── Budget.java
-│       │       │
-│       │       ├── repository/
-│       │       │   ├── TransactionRepository.java
-│       │       │   └── BudgetRepository.java
-│       │       │
-│       │       └── service/
-│       │           ├── TransactionService.java
-│       │           └── BudgetService.java
-│       │
-│       └── resources/
-│           ├── templates/
-│           │   ├── dashboard.html
-│           │   ├── add-transaction.html
-│           │   ├── analytics.html
-│           │   └── budget.html
-│           │
-│           └── application.properties
-│
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/fintrack/
+│   │   │       ├── controller/
+│   │   │       │   ├── TransactionController.java
+│   │   │       │   ├── AnalyticsController.java
+│   │   │       │   └── BudgetController.java
+│   │   │       │
+│   │   │       ├── entity/
+│   │   │       │   ├── Transaction.java
+│   │   │       │   ├── Budget.java
+│   │   │       │   └── Category.java
+│   │   │       │
+│   │   │       ├── repository/
+│   │   │       │   ├── TransactionRepository.java
+│   │   │       │   └── BudgetRepository.java
+│   │   │       │
+│   │   │       ├── service/
+│   │   │       │   ├── TransactionService.java
+│   │   │       │   └── BudgetService.java
+│   │   │       │
+│   │   │       └── FintrackApplication.java
+│   │   │
+│   │   └── resources/
+│   │       ├── templates/
+│   │       │   ├── dashboard.html
+│   │       │   ├── add-transaction.html
+│   │       │   ├── analytics.html
+│   │       │   └── budget.html
+│   │       │
+│   │       └── application.properties
+│   │
+│   ├── test/
+│   │
+├── .mvn/
+├── Dockerfile
+├── mvnw
+├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
+
+---
 
 ## ⚙️ Installation and Setup
 
@@ -158,10 +160,11 @@ FinTrack/
 
 Install the following software:
 
-- Java Development Kit (JDK 25)
-- PostgreSQL
+- Java JDK 25
 - IntelliJ IDEA
+- PostgreSQL
 - Git
+- Maven (optional, as Maven Wrapper is included)
 
 ### Step 1: Clone the Repository
 
@@ -171,78 +174,132 @@ git clone https://github.com/pushpakgaidhane294/FinTrack.git
 
 ### Step 2: Open the Project
 
-Open the cloned FinTrack folder in IntelliJ IDEA.
+Open the cloned `FinTrack` folder in IntelliJ IDEA and allow Maven to download the required dependencies.
 
 ### Step 3: Configure PostgreSQL
 
-Create a PostgreSQL database for the application.
+Create a PostgreSQL database:
 
-Configure the following environment variables:
+```sql
+CREATE DATABASE fintrack;
+```
 
-```text
-DB_URL=jdbc:postgresql://localhost:5432/YOUR_DATABASE_NAME
-DB_USERNAME=YOUR_DATABASE_USERNAME
-DB_PASSWORD=YOUR_DATABASE_PASSWORD
+### Step 4: Configure Environment Variables
+
+Set the following environment variables before running the application:
+
+```properties
+DB_URL=jdbc:postgresql://localhost:5432/fintrack
+DB_USERNAME=your_postgresql_username
+DB_PASSWORD=your_postgresql_password
 ```
 
 The application reads these values through `application.properties`.
 
-### Step 4: Build the Project
+**Important:** Never commit database passwords or other private credentials to GitHub.
 
-Open the terminal in the project directory and execute:
+### Step 5: Build the Project
 
-```bash
-mvnw.cmd clean install
+On Windows PowerShell, run:
+
+```powershell
+.\mvnw.cmd clean install
 ```
 
-### Step 5: Run the Application
+### Step 6: Run the Application
 
-```bash
-mvnw.cmd spring-boot:run
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
-### Step 6: Open in Browser
+### Step 7: Open in Browser
 
 ```text
 http://localhost:8080
 ```
 
-## 📊 Application Modules
+---
 
-| Module | Description |
+## 🌐 Application Pages
+
+| Page | URL |
 |---|---|
-| Dashboard | Financial summary and transaction overview |
-| Transactions | Add, edit and delete transactions |
-| Budget | Monthly budget management |
-| Analytics | Financial analysis and expense breakdown |
-| CSV Export | Download transaction records |
+| Dashboard | `/` |
+| Add Transaction | `/transactions/add` |
+| Analytics | `/analytics` |
+| Monthly Budget | `/budget` |
+| Export CSV | `/transactions/export` |
 
-## 🚀 Future Enhancements
+---
+## 🧪 Testing
 
-- User registration and secure authentication.
-- Multiple user accounts.
-- Interactive financial charts.
-- Recurring transaction management.
-- Email notifications for budget limits.
-- Cloud deployment.
-- Advanced financial reports.
+The following application features have been manually tested:
 
-## 🔐 Security Note
-
-Database credentials are configured through environment variables instead of being stored directly in the source code.
-
-Never upload passwords, API keys or other sensitive information to a public repository.
-
-## 👨‍💻 Author
-
-**Pushpak Gaidhane**
-
-GitHub: [@pushpakgaidhane294](https://github.com/pushpakgaidhane294)
-
-Project: [FinTrack Repository](https://github.com/pushpakgaidhane294/FinTrack)
+- Adding income and expense transactions.
+- Editing existing transactions.
+- Deleting transactions.
+- Checking dashboard calculations.
+- Saving monthly budgets.
+- Monitoring remaining budget.
+- Viewing analytics and category-wise expenses.
+- Exporting transaction records to CSV.
+- Checking form validation.
+- Checking dashboard responsiveness.
 
 ---
 
-<p align="center">
-  <strong>FinTrack – Track Your Money, Manage Your Future.</strong>
-</p>
+## ☁️ Deployment
+
+The application is prepared for cloud deployment using:
+
+- **Render:** Spring Boot application hosting.
+- **Neon:** Cloud-hosted PostgreSQL database.
+- **Docker:** Containerizing the Spring Boot application.
+- **GitHub:** Source code repository and deployment integration.
+
+---
+## 🔮 Future Enhancements
+
+- User registration and secure login.
+- Individual financial dashboards for multiple users.
+- Password encryption and role-based access.
+- Income and expense visualization using interactive charts.
+- Recurring transaction management.
+- Monthly financial reports.
+- Downloadable PDF reports.
+- Email notifications for budget limits.
+- AI-based spending analysis and financial recommendations.
+
+---
+
+## 🎯 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Developing a full-stack Java web application.
+- Building REST/MVC-based application workflows using Spring Boot.
+- Implementing CRUD operations.
+- Connecting PostgreSQL using Spring Data JPA and Hibernate.
+- Working with Thymeleaf templates.
+- Managing application configuration using environment variables.
+- Using Git and GitHub for version control.
+- Containerizing and preparing applications for cloud deployment.
+
+---
+
+## 👨‍💻 Developer
+
+**Pushpak Gaidhane**
+
+- GitHub: [@pushpakgaidhane294](https://github.com/pushpakgaidhane294)
+- Project Repository: [FinTrack](https://github.com/pushpakgaidhane294/FinTrack)
+
+---
+
+## 📄 License
+
+This project is developed for educational and portfolio purposes.
+
+---
+
+**FinTrack – Track Your Money. Understand Your Spending. Manage Your Future.**
