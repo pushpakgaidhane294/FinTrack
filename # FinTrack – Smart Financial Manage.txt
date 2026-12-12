@@ -1,0 +1,73 @@
+# FinTrack – Smart Financial Management System
+
+## Overview
+FinTrack is a web-based personal finance management application developed using Java Spring Boot. It helps users manage income, expenses, monthly budgets and financial activities through a simple dashboard.
+
+## Features
+- Add, edit and delete income and expense transactions.
+- View total income, expenses and current balance.
+- Set and manage monthly budgets.
+- Monitor monthly expenses and remaining budget.
+- View financial analytics and category-wise expenses.
+- Export transaction records as CSV.
+- Responsive dashboard with smooth animations.
+- Input validation for transaction details.
+
+## Technologies Used
+- **Backend:** Java, Spring Boot, Spring MVC
+- **Frontend:** HTML, CSS, Thymeleaf
+- **Database:** PostgreSQL
+- **Data Access:** Spring Data JPA, Hibernate
+- **Build Tool:** Maven
+- **Development IDE:** IntelliJ IDEA
+
+## Project Structure
+```text
+fintrack/
+├── src/
+│   ├── main/
+│   │   ├── java/com/fintrack/
+│   │   │   ├── controller/
+│   │   │   ├── entity/
+│   │   │   ├── repository/
+│   │   │   └── service/
+│   │   └── resources/
+│   │       ├── templates/
+│   │       └── application.properties
+├── pom.xml
+└── README.md
+```
+
+## How to Run
+
+1. Install Java 25 and PostgreSQL.
+2. Configure your PostgreSQL database in `application.properties`.
+3. Open the project in IntelliJ IDEA.
+4. Open a terminal in the project root.
+5. Run:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+6. Open your browser:
+
+```text
+http://localhost:8080
+```
+
+## Main Modules
+1. Dashboard – Displays income, expenses, balance and budget summary.
+2. Transaction Management – Handles adding, editing and deleting transactions.
+3. Budget Management – Allows monthly budget planning.
+4. Analytics – Displays category-wise and monthly expense analysis.
+5. CSV Export – Downloads transaction records.
+
+## Future Enhancements
+- User registration and secure login.
+- Interactive charts and advanced financial reports.
+- Cloud deployment.
+- Automatic recurring transaction tracking.
+
+## Author
+Developed as a Java Full Stack project.

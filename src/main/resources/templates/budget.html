@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Monthly Budget</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0B1220;
+            --navbar: #111C32;
+            --surface: #17243B;
+            --border: #293A55;
+            --saffron: #FF9933;
+            --saffron-hover: #FFAD55;
+            --green: #22C55E;
+            --text: #F8FAFC;
+            --muted: #A6B3C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(115deg, #111C32, #172B4D);
+            color: white;
+            padding: 19px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 153, 51, 0.15);
+            border: 1px solid rgba(255, 153, 51, 0.35);
+            border-radius: 12px;
+            color: var(--saffron);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand h2 span {
+            color: var(--saffron);
+        }
+
+        .navbar a {
+            color: #172554;
+            text-decoration: none;
+            background: var(--saffron);
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .navbar a:hover {
+            background: var(--saffron-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 153, 51, 0.25);
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 36px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+            transition: border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #425778;
+        }
+
+        .heading-icon {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: rgba(255, 153, 51, 0.13);
+            border: 1px solid rgba(255, 153, 51, 0.2);
+            color: var(--saffron);
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            color: var(--text);
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #DCE5F2;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            background: #111C32;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            color-scheme: dark;
+        }
+
+        input::placeholder {
+            color: #718096;
+        }
+
+        input:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.12);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 9px;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: var(--saffron);
+            color: #172554;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.16);
+        }
+
+        button:hover {
+            background: var(--saffron-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(255, 153, 51, 0.25);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .info {
+            margin-top: 27px;
+            padding: 17px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 10px;
+            color: #A7E8B8;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .info strong {
+            color: var(--green);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #8293AB;
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: var(--saffron);
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .container {
+                margin: 28px auto;
+                padding: 0 15px;
+            }
+
+            .card {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="brand">
+        <div class="brand-icon">₹</div>
+        <h2>Fin<span>Track</span></h2>
+    </div>
+
+    <a th:href="@{/}">← Back to Dashboard</a>
+
+</nav>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="heading-icon">🎯</div>
+
+        <h1>Monthly Budget</h1>
+
+        <p class="subtitle">
+            Set your monthly spending limit and take control
+            of your finances with smarter budgeting.
+        </p>
+
+        <form th:action="@{/budget/save}" method="post">
+
+            <div class="form-group">
+
+                <label for="month">Select Month</label>
+
+                <input type="month"
+                       id="month"
+                       name="month"
+                       th:value="${currentMonth}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="limitAmount">Monthly Spending Limit (₹)</label>
+
+                <input type="number"
+                       id="limitAmount"
+                       name="limitAmount"
+                       min="0.01"
+                       step="0.01"
+                       placeholder="Enter your monthly budget"
+                       th:value="${budget.limitAmount}"
+                       required>
+
+            </div>
+
+            <button type="submit">
+                Save Monthly Budget →
+            </button>
+
+        </form>
+
+        <div class="info">
+            <strong>💡 Smart Tip</strong><br>
+            Set a realistic monthly spending limit. Track your expenses
+            regularly and focus on building better saving habits.
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    Made with <span>♥</span> by FinTrack | Smart Financial Management
+</footer>
+
+</body>
+</html>

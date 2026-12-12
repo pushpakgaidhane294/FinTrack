@@ -1,0 +1,1344 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0B1220;
+            --navbar: #111C32;
+            --surface: #17243B;
+            --surface-hover: #1E304B;
+            --border: #293A55;
+            --saffron: #FF9933;
+            --saffron-hover: #FFAD55;
+            --green: #22C55E;
+            --red: #FB7185;
+            --blue: #60A5FA;
+            --text: #F8FAFC;
+            --muted: #A6B3C7;
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background: linear-gradient(115deg, #111C32, #172B4D);
+            color: white;
+            padding: 19px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 153, 51, 0.15);
+            border: 1px solid rgba(255, 153, 51, 0.4);
+            border-radius: 13px;
+            color: var(--saffron);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .brand h2 span {
+            color: var(--saffron);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #DCE5F2;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:not(.add-btn):hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links .add-btn {
+            background: var(--saffron);
+            color: #172554;
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.18);
+        }
+
+        .nav-links .add-btn:hover {
+            background: var(--saffron-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 153, 51, 0.3);
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 40px 25px 55px;
+        }
+
+        /* Welcome Section */
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 32px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text);
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .welcome-tag {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--saffron);
+            padding: 11px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 153, 51, 0.25);
+        }
+
+        /* Financial Summary Cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 21px;
+            margin-bottom: 26px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            padding: 26px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease,
+            border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: #425778;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            right: -30px;
+            top: -40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.09;
+            pointer-events: none;
+        }
+
+        .income::after {
+            background: var(--green);
+        }
+
+        .expense::after {
+            background: var(--red);
+        }
+
+        .balance::after {
+            background: var(--blue);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .income .card-icon {
+            background: rgba(34, 197, 94, 0.13);
+            color: var(--green);
+        }
+
+        .expense .card-icon {
+            background: rgba(251, 113, 133, 0.13);
+            color: var(--red);
+        }
+
+        .balance .card-icon {
+            background: rgba(96, 165, 250, 0.13);
+            color: var(--blue);
+        }
+
+        .card h2 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            overflow-wrap: anywhere;
+        }
+
+        .income h2 {
+            color: var(--green);
+        }
+
+        .expense h2 {
+            color: var(--red);
+        }
+
+        .balance h2 {
+            color: var(--blue);
+        }
+
+        .card-subtitle {
+            color: #8FA1BA;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* Monthly Budget */
+
+        .budget-section {
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 27px;
+            transition: border-color 0.3s ease;
+        }
+
+        .budget-section:hover {
+            border-color: #425778;
+        }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .budget-header h2 {
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .budget-icon {
+            background: rgba(255, 153, 51, 0.12);
+            border: 1px solid rgba(255, 153, 51, 0.2);
+            color: var(--saffron);
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .budget-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .budget-stat {
+            padding: 19px;
+            background: #111C32;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: transform 0.25s ease;
+        }
+
+        .budget-stat:hover {
+            transform: translateY(-3px);
+        }
+
+        .budget-stat p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 11px;
+        }
+
+        .budget-stat h3 {
+            font-size: 20px;
+            color: var(--text);
+            font-weight: 750;
+            overflow-wrap: anywhere;
+        }
+
+        .budget-stat.spent h3 {
+            color: var(--red);
+        }
+
+        .budget-stat.remaining h3 {
+            color: var(--green);
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .progress-heading strong {
+            color: var(--saffron);
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #293A55;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.9s ease;
+        }
+
+        .progress-fill.normal {
+            background: linear-gradient(90deg, #138808, #22C55E);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
+        }
+
+        .progress-fill.over {
+            background: linear-gradient(90deg, #DC3545, #FB7185);
+            box-shadow: 0 0 12px rgba(251, 113, 133, 0.25);
+        }
+
+        .budget-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 13px;
+        }
+
+        .budget-empty {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .budget-empty p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: #172554;
+            box-shadow: 0 4px 13px rgba(255, 153, 51, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--saffron-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 153, 51, 0.3);
+        }
+
+        .btn:active,
+        .nav-links a:active,
+        .action a:active,
+        .delete-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Transactions Section */
+
+        .section {
+            background: var(--surface);
+            padding: 27px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .section-header h2 {
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .transaction-count {
+            background: #293A55;
+            color: #DCE5F2;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Transactions Table */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            padding: 15px 13px;
+            text-align: left;
+            color: #A6B3C7;
+            background: #111C32;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        th:first-child {
+            border-radius: 9px 0 0 9px;
+        }
+
+        th:last-child {
+            border-radius: 0 9px 9px 0;
+        }
+
+        td {
+            padding: 17px 13px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            color: #DCE5F2;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--surface-hover);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Income and Expense Labels */
+
+        .type-income,
+        .type-expense {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .type-income {
+            color: #4ADE80;
+            background: rgba(34, 197, 94, 0.13);
+        }
+
+        .type-expense {
+            color: #FDA4AF;
+            background: rgba(251, 113, 133, 0.13);
+        }
+
+        /* Edit and Delete Buttons */
+
+        .action {
+            white-space: nowrap;
+        }
+
+        .action a {
+            display: inline-block;
+            text-decoration: none;
+            margin-right: 7px;
+            color: #93C5FD;
+            background: rgba(96, 165, 250, 0.12);
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .action a:hover {
+            background: #2563EB;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .delete-btn {
+            border: none;
+            background: rgba(251, 113, 133, 0.12);
+            color: #FDA4AF;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 7px;
+            transition: all 0.25s ease;
+        }
+
+        .delete-btn:hover {
+            background: #DC3545;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #8293AB;
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: var(--saffron);
+            font-weight: 800;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .balance {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .brand h2 {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links a {
+                text-align: center;
+                padding: 11px 8px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 27px 15px 40px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .balance {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .budget-section,
+            .section {
+                padding: 19px;
+            }
+
+            .budget-stats {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .budget-stat {
+                padding: 15px;
+            }
+
+            .budget-stat h3 {
+                font-size: 18px;
+            }
+
+            .budget-empty {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+        .delete-btn:active {
+            transform: scale(0.96);
+        }
+        /* Enhanced Mobile and Tablet Responsiveness */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 850px) {
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .navbar {
+                padding: 16px 4%;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .balance {
+                grid-column: span 2;
+            }
+
+            .budget-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .budget-stat:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .nav-links a {
+                text-align: center;
+                padding: 12px 7px;
+                font-size: 11px;
+            }
+
+            .nav-links .add-btn {
+                grid-column: span 2;
+            }
+
+            .container {
+                padding: 24px 13px 35px;
+            }
+
+            .welcome {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome-tag {
+                font-size: 10px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .balance {
+                grid-column: auto;
+            }
+
+            .card h2 {
+                font-size: 24px;
+            }
+
+            .budget-section,
+            .section {
+                padding: 17px 13px;
+                border-radius: 13px;
+            }
+
+            .budget-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-stat:last-child {
+                grid-column: auto;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table-container {
+                border-radius: 9px;
+            }
+
+            table {
+                min-width: 700px;
+            }
+
+            .success-alert {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .footer {
+                padding: 20px 12px;
+                line-height: 1.7;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .brand h2 {
+                font-size: 19px;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .nav-links {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links .add-btn {
+                grid-column: auto;
+            }
+        }
+        /* Final UI Polish and Smooth Animations */
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        .card,
+        .budget-section,
+        .section {
+            transition: transform 0.3s ease,
+            box-shadow 0.3s ease,
+            border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .budget-section:hover,
+        .section:hover {
+            border-color: #3b5275;
+        }
+
+        button,
+        .nav-links a {
+            transition: all 0.25s ease;
+        }
+
+        button:active,
+        .nav-links a:active {
+            transform: scale(0.97);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #FF9933;
+            outline-offset: 3px;
+        }
+
+        table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        /* Dashboard Entrance Animation */
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome,
+        .cards,
+        .budget-section,
+        .section {
+            animation: fadeInUp 0.65s ease both;
+        }
+
+        .cards {
+            animation-delay: 0.1s;
+        }
+
+        .budget-section {
+            animation-delay: 0.2s;
+        }
+
+        .section {
+            animation-delay: 0.3s;
+        }
+        .export-btn {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #22C55E;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .export-btn:hover {
+            background: #16A34A;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(34, 197, 94, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+
+<nav class="navbar">
+
+    <div class="brand">
+        <div class="brand-icon">₹</div>
+        <h2>Fin<span>Track</span></h2>
+    </div>
+
+    <div class="nav-links">
+
+        <a th:href="@{/analytics}">
+            Analytics
+        </a>
+
+        <a th:href="@{/budget}">
+            Monthly Budget
+        </a>
+
+        <a class="add-btn" th:href="@{/transactions/add}">
+            + Add Transaction
+        </a>
+
+        <a th:href="@{/transactions/export}" class="export-btn">
+            <i class="fas fa-file-csv"></i> Export CSV
+        </a>
+    </div>
+
+</nav>
+
+<!-- Dashboard Content -->
+
+<div class="container">
+
+    <!-- Welcome Section -->
+
+    <div class="welcome">
+
+        <div>
+            <h1>Financial Dashboard</h1>
+
+            <p>
+                Welcome to FinTrack. Manage your money with clarity and confidence.
+            </p>
+        </div>
+
+        <div class="welcome-tag">
+            ✦ Smart Financial Overview
+        </div>
+
+    </div>
+
+    <!-- Financial Summary Cards -->
+
+    <div class="cards">
+
+        <!-- Income -->
+
+        <div class="card income">
+
+            <div class="card-top">
+
+                <p class="card-label">Total Income</p>
+
+                <div class="card-icon">↗</div>
+
+            </div>
+
+            <h2>
+                ₹ <span th:text="${totalIncome}">0</span>
+            </h2>
+
+            <p class="card-subtitle">
+                Your total earnings
+            </p>
+
+        </div>
+
+        <!-- Expenses -->
+
+        <div class="card expense">
+
+            <div class="card-top">
+
+                <p class="card-label">Total Expenses</p>
+
+                <div class="card-icon">↘</div>
+
+            </div>
+
+            <h2>
+                ₹ <span th:text="${totalExpenses}">0</span>
+            </h2>
+
+            <p class="card-subtitle">
+                Your total spending
+            </p>
+
+        </div>
+
+        <!-- Balance -->
+
+        <div class="card balance">
+
+            <div class="card-top">
+
+                <p class="card-label">Available Balance</p>
+
+                <div class="card-icon">₹</div>
+
+            </div>
+
+            <h2>
+                ₹ <span th:text="${balance}">0</span>
+            </h2>
+
+            <p class="card-subtitle">
+                Your current financial balance
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Monthly Budget Section -->
+
+    <div class="budget-section">
+
+        <div class="budget-header">
+
+            <h2>Monthly Budget Overview</h2>
+
+            <div class="budget-icon">🎯</div>
+
+        </div>
+
+        <div th:if="${hasBudget}">
+
+            <div class="budget-stats">
+
+                <div class="budget-stat">
+
+                    <p>Monthly Budget</p>
+
+                    <h3>
+                        ₹ <span th:text="${monthlyBudget}"></span>
+                    </h3>
+
+                </div>
+
+                <div class="budget-stat spent">
+
+                    <p>Amount Spent</p>
+
+                    <h3>
+                        ₹ <span th:text="${monthlyExpenses}"></span>
+                    </h3>
+
+                </div>
+
+                <div class="budget-stat remaining">
+
+                    <p>Remaining Budget</p>
+
+                    <h3>
+                        ₹ <span th:text="${remainingBudget}"></span>
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="progress-heading">
+
+                <span>Monthly budget usage</span>
+
+                <strong>
+                    <span th:text="${budgetPercentage}"></span>%
+                </strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill"
+                     th:classappend="${budgetPercentage > 100 ? 'over' : 'normal'}"
+                     th:style="'width:' + ${budgetPercentage > 100 ? 100 : (budgetPercentage < 0 ? 0 : budgetPercentage)} + '%'">
+                </div>
+
+            </div>
+
+            <p class="budget-note">
+
+                <span th:if="${budgetPercentage > 100}">
+                    ⚠ You have exceeded your monthly budget.
+                </span>
+
+                <span th:unless="${budgetPercentage > 100}">
+                    Keep tracking your expenses and stay within your budget.
+                </span>
+
+            </p>
+
+        </div>
+
+        <div class="budget-empty" th:unless="${hasBudget}">
+
+            <p>
+                You haven't set a monthly budget yet.
+                Create one to monitor your spending.
+            </p>
+
+            <a class="btn btn-primary" th:href="@{/budget}">
+                + Set Monthly Budget
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Transactions -->
+
+    <div class="section">
+
+        <div class="section-header">
+
+            <h2>Recent Transactions</h2>
+
+            <span class="transaction-count"
+                  th:text="${#lists.size(transactions)} + ' Transactions'">
+                0 Transactions
+            </span>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="item : ${transactions}">
+
+                    <td th:text="${item.title}"></td>
+
+                    <td th:text="${item.category}"></td>
+
+                    <td th:text="${item.transactionDate}"></td>
+
+                    <td>
+
+                        <span th:if="${item.type == 'INCOME'}"
+                              class="type-income">
+                            INCOME
+                        </span>
+
+                        <span th:if="${item.type == 'EXPENSE'}"
+                              class="type-expense">
+                            EXPENSE
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ₹ <span th:text="${item.amount}"></span>
+                    </td>
+
+                    <td class="action">
+
+                        <a th:href="@{/transactions/edit/{id}(id=${item.id})}">
+                            Edit
+                        </a>
+
+                        <form class="delete-form"
+                              th:action="@{/transactions/delete/{id}(id=${item.id})}"
+                              method="post"
+                        >
+
+                            <button class="delete-btn" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                <!-- Empty Transactions -->
+
+                <tr th:if="${#lists.isEmpty(transactions)}">
+
+                    <td colspan="6" class="empty">
+
+                        No transactions available yet.
+
+                        <br><br>
+
+                        Add your first income or expense transaction!
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer class="footer">
+    Made by FinTrack | Smart Financial Management
+</footer>
+
+</body>
+</html>

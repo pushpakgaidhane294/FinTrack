@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack | Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0B1220;
+            --navbar: #111C32;
+            --surface: #17243B;
+            --surface-hover: #1E304B;
+            --border: #293A55;
+            --saffron: #FF9933;
+            --green: #22C55E;
+            --red: #FB7185;
+            --blue: #60A5FA;
+            --text: #F8FAFC;
+            --muted: #A6B3C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(115deg, #111C32, #172B4D);
+            color: white;
+            padding: 19px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 153, 51, 0.15);
+            color: var(--saffron);
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            border-radius: 12px;
+        }
+
+        .brand span {
+            color: var(--saffron);
+        }
+
+        nav a {
+            color: #172554;
+            text-decoration: none;
+            background: var(--saffron);
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover {
+            background: #FFAD55;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 22px 50px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            color: var(--text);
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Summary Cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 27px 0;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #425778;
+            box-shadow: 0 13px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            font-size: 25px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .income {
+            color: var(--green);
+        }
+
+        .expense {
+            color: var(--red);
+        }
+
+        .balance {
+            color: var(--blue);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        .income-icon {
+            color: var(--green);
+            background: rgba(34, 197, 94, 0.13);
+        }
+
+        .expense-icon {
+            color: var(--red);
+            background: rgba(251, 113, 133, 0.13);
+        }
+
+        .balance-icon {
+            color: var(--blue);
+            background: rgba(96, 165, 250, 0.13);
+        }
+
+        /* Data Sections */
+
+        .section {
+            background: var(--surface);
+            padding: 27px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 750;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--muted);
+            background: #111C32;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #DCE5F2;
+            font-size: 13px;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--surface-hover);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .amount {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 25px 10px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #8293AB;
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: var(--saffron);
+        }
+
+        /* Responsive */
+
+        @media(max-width: 750px) {
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .container {
+                padding: 28px 15px 40px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .section {
+                padding: 19px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="brand">
+        <div class="brand-icon">₹</div>
+        <div>Fin<span>Track</span> Analytics</div>
+    </div>
+
+    <a th:href="@{/}">← Dashboard</a>
+
+</nav>
+
+<div class="container">
+
+    <!-- Page Heading -->
+
+    <div class="page-heading">
+
+        <h1>Financial Analytics</h1>
+
+        <p>
+            Understand your financial activity, analyze spending
+            patterns and monitor your financial performance.
+        </p>
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon income-icon">↗</div>
+
+            <p>Total Income</p>
+
+            <h2 class="income">
+                ₹ <span th:text="${totalIncome}"></span>
+            </h2>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon expense-icon">↘</div>
+
+            <p>Total Expenses</p>
+
+            <h2 class="expense">
+                ₹ <span th:text="${totalExpenses}"></span>
+            </h2>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon balance-icon">₹</div>
+
+            <p>Available Balance</p>
+
+            <h2 class="balance">
+                ₹ <span th:text="${balance}"></span>
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- Category-wise Expenses -->
+
+    <div class="section">
+
+        <h2>Category-wise Expense Breakdown</h2>
+
+        <p class="section-subtitle">
+            Review how your expenses are distributed across categories.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Expenses</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="entry : ${categoryExpenses}">
+
+                    <td th:text="${entry.key}"></td>
+
+                    <td class="amount">
+                        ₹ <span th:text="${entry.value}"></span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#maps.isEmpty(categoryExpenses)}">
+
+                    <td colspan="2" class="empty">
+                        No expense records available.
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Monthly Expense Tracking -->
+
+    <div class="section">
+
+        <h2>Monthly Expense Tracking</h2>
+
+        <p class="section-subtitle">
+            View your monthly spending history.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Total Expenses</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="entry : ${monthlyExpenses}">
+
+                    <td th:text="${entry.key}"></td>
+
+                    <td class="amount">
+                        ₹ <span th:text="${entry.value}"></span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#maps.isEmpty(monthlyExpenses)}">
+
+                    <td colspan="2" class="empty">
+                        No monthly expense records available.
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    Made with <span>♥</span> by FinTrack | Smart Financial Management
+</footer>
+
+</body>
+</html>

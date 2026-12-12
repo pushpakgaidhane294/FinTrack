@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack | Add Transaction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0B1220;
+            --navbar: #111C32;
+            --surface: #17243B;
+            --border: #293A55;
+            --saffron: #FF9933;
+            --saffron-hover: #FFAD55;
+            --green: #22C55E;
+            --text: #F8FAFC;
+            --muted: #A6B3C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background: linear-gradient(115deg, #111C32, #172B4D);
+            color: white;
+            padding: 19px 6%;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar a {
+            color: #DCE5F2;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .navbar a:hover {
+            color: var(--saffron);
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: var(--surface);
+            padding: 34px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-card:hover {
+            border-color: #425778;
+        }
+
+        .heading-icon {
+            width: 53px;
+            height: 53px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 153, 51, 0.13);
+            border: 1px solid rgba(255, 153, 51, 0.2);
+            color: var(--saffron);
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 21px;
+        }
+
+        h1 {
+            color: var(--text);
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 29px;
+        }
+
+        /* Form */
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #DCE5F2;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            background: #111C32;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #718096;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.12);
+        }
+
+        input,
+        select {
+            min-height: 46px;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        select {
+            cursor: pointer;
+            color-scheme: dark;
+        }
+
+        select option {
+            background: #111C32;
+            color: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            gap: 13px;
+            margin-top: 27px;
+        }
+
+        button, .cancel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        button {
+            background: var(--saffron);
+            color: #172554;
+            border: none;
+            flex: 1;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.17);
+        }
+
+        button:hover {
+            background: var(--saffron-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 153, 51, 0.27);
+        }
+
+        .cancel {
+            background: #293A55;
+            color: #DCE5F2;
+            border: 1px solid #3B4D69;
+            min-width: 110px;
+        }
+
+        .cancel:hover {
+            background: #354A69;
+            transform: translateY(-3px);
+        }
+
+        button:active,
+        .cancel:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #8293AB;
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: var(--saffron);
+        }
+
+        /* Responsive */
+
+        @media(max-width: 550px) {
+            .container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .form-card {
+                padding: 24px 19px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .cancel {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav class="navbar">
+
+    <a th:href="@{/}">
+        ← Back to FinTrack Dashboard
+    </a>
+
+</nav>
+
+<!-- Transaction Form -->
+
+<div class="container">
+
+    <div class="form-card">
+
+        <div class="heading-icon">₹</div>
+
+        <h1 th:text="${transaction.id == null ? 'Add Transaction' : 'Edit Transaction'}">
+            Add Transaction
+        </h1>
+
+        <p class="subtitle">
+            Enter your income or expense details below
+            to keep your financial records updated.
+        </p>
+
+        <form th:action="${transaction.id == null}
+                ? @{/transactions/save}
+                : @{/transactions/update/{id}(id=${transaction.id})}"
+              th:object="${transaction}"
+              method="post">
+
+            <div class="form-group">
+
+                <label>Transaction Title</label>
+
+                <input type="text"
+                       th:field="*{title}"
+                       placeholder="Example: Monthly Salary"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Amount (₹)</label>
+
+                <input type="number"
+                       th:field="*{amount}"
+                       min="0.01"
+                       step="0.01"
+                       placeholder="Enter amount"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Transaction Type</label>
+
+                <select th:field="*{type}" required>
+
+                    <option value="">Select Type</option>
+
+                    <option value="INCOME">Income</option>
+
+                    <option value="EXPENSE">Expense</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Category</label>
+
+                <select th:field="*{category}" required>
+
+                    <option value="">Select Category</option>
+
+                    <option value="Salary">Salary</option>
+
+                    <option value="Business">Business</option>
+
+                    <option value="Food">Food</option>
+
+                    <option value="Shopping">Shopping</option>
+
+                    <option value="Travel">Travel</option>
+
+                    <option value="Education">Education</option>
+
+                    <option value="Bills">Bills</option>
+
+                    <option value="Healthcare">Healthcare</option>
+
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Transaction Date</label>
+
+                <input type="date"
+                       th:field="*{transactionDate}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <textarea th:field="*{description}"
+                          placeholder="Add notes (optional)"></textarea>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Save Transaction →
+                </button>
+
+                <a th:href="@{/}" class="cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    Made with <span>♥</span> by FinTrack | Smart Financial Management
+</footer>
+
+</body>
+</html>
